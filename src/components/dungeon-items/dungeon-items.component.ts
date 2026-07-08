@@ -417,11 +417,11 @@ export class DungeonItemsComponent implements OnDestroy, OnInit {
            * and worked around (see spectacle rock item, or the locked door status above)
            * */
 
-          // Flatten all maps across all dungeons, find the matching map, and locate the node
-          const gameServiceNode = this.gameService.dungeonsData
+          // Locate the matching DungeonNode in gameService by name (unique within a map)
+           const gameServiceNode = this.gameService.dungeonsData
             .flatMap(d => d.dungeonMaps)
             .find(m => m.id === this.currentDungeonMap.id)
-            ?.nodes?.find(n => n.mapNode.id === node.id);
+            ?.nodes?.find(n => n.name === node.originalNode.name);
 
           // repair the desync if needed
           if(gameServiceNode && gameServiceNode.status != node.originalNode.status){

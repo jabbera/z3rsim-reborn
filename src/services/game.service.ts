@@ -580,6 +580,13 @@ export class GameService {
       }),
       foundMap)
     ) {
+      // Debug: verify object identity — currentDungeonMap should === gameService.dungeonsData[x].dungeonMaps[y]
+      if (foundMap && foundMap.nodes && foundMap.nodes.length > 0) {
+        var gsNode = this.dungeonsData[dungeonIndex].dungeonMaps
+          .find(function(m) { return m.id === mapId; })
+          .nodes[0];
+        console.log('[getMap] ' + mapId + ' | foundMap.nodes[0] === gsData.nodes[0]: ' + (foundMap.nodes[0] === gsNode));
+      }
       return [foundMap, foundDungeon];
     } else {
       console.log('Map not found');
