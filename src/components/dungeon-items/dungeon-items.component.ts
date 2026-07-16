@@ -47,6 +47,7 @@ export class DungeonItemsComponent implements OnDestroy, OnInit {
   mirrorMap: string;
   tooltip: string;
   warpButtonText: string;
+  showBothWorlds: boolean;
 
   @Input() items: Items;
   @Input() currentMap: string;
@@ -82,6 +83,7 @@ export class DungeonItemsComponent implements OnDestroy, OnInit {
     this.currentRegion = 'ow';
     this.preloadedImages = [];
     this.nonDuns = ['lw', 'dw'];
+    this.showBothWorlds = false;
   }
 
   ngOnInit() {
@@ -104,6 +106,11 @@ export class DungeonItemsComponent implements OnDestroy, OnInit {
     this.clearTooltip();
     this.clipboardMessage = '';
     this.preloadMapsAndIcons();
+    if (localStorage.getItem('showBothWorlds')) {
+      this.showBothWorlds = localStorage.getItem('showBothWorlds') === 'true';
+    } else {
+      localStorage.setItem('showBothWorlds', 'false');
+    }
   }
 
   ngOnDestroy() {
@@ -1159,21 +1166,21 @@ export class DungeonItemsComponent implements OnDestroy, OnInit {
     this.clearTooltip();
   }
 
-  getMapBg() {
-    if (this.currentMap === 'light-world') {
+  getMapBg(mapId: string = this.currentMap) {
+    if (mapId === 'light-world') {
       return 'url(assets/light-world.png)';
-    } else if (this.currentMap === 'dark-world') {
+    } else if (mapId === 'dark-world') {
       return 'url(assets/dark-world.png)';
-    } else if (this.currentMap === 'ip-switch-room' && this.items.ipBlockPushed) {
+    } else if (mapId === 'ip-switch-room' && this.items.ipBlockPushed) {
       return 'url("assets/maps/Ice Palace/ip-switch-room-block.png")';
-    } else if (Dungeon.pegMaps.indexOf(this.currentMap) === -1) {
-      return 'url("assets/maps/' + this.currentDungeon.name + '/' + this.currentMap + '.png")';
-    } else if (Dungeon.floodMaps.indexOf(this.currentMap) > -1 && this.items.spFlooded) {
+    } else if (Dungeon.pegMaps.indexOf(mapId) === -1) {
+      return 'url("assets/maps/' + this.currentDungeon.name + '/' + mapId + '.png")';
+    } else if (Dungeon.floodMaps.indexOf(mapId) > -1 && this.items.spFlooded) {
       return (
         'url("assets/maps/' +
         this.currentDungeon.name +
         '/' +
-        this.currentMap +
+        mapId +
         '-flooded' +
         (this.items.crystalSwitch ? '-flipped' : '') +
         '.png")'
@@ -1183,11 +1190,24 @@ export class DungeonItemsComponent implements OnDestroy, OnInit {
         'url("assets/maps/' +
         this.currentDungeon.name +
         '/' +
-        this.currentMap +
+        mapId +
         (this.items.crystalSwitch ? '-flipped' : '') +
         '.png")'
       );
     }
+  }
+
+  get inactiveWorld(): string {
+    return this.currentMap === 'light-world' ? 'dark-world' : 'light-world';
+  }
+
+  getLocations(world: string) {
+    return this.gameService.overworldData[world === 'light-world' ? 'lwLocations' : 'dwLocations'];
+  }
+
+  onToggleBothWorlds() {
+    this.showBothWorlds = !this.showBothWorlds;
+    localStorage.setItem('showBothWorlds', this.showBothWorlds ? 'true' : 'false');
   }
 
   onMapClicked(event: MouseEvent) {

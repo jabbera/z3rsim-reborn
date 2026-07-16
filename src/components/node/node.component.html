@@ -1,4 +1,5 @@
 <div class="node"
+  [class.read-only]="readOnly"
   [ngClass]="[getNodeType(), getNodeState(), getNodeBgClass()]"
   [ngStyle]="{'left': nodeX, 'top': nodeY, 'background-image': getDungeonBg()}"
   (click)="onNodeClick()">

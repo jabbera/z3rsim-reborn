@@ -23,6 +23,7 @@ export class NodeComponent implements OnInit {
   @Input() dungeonItems: DungeonPrize;
   @Input() items: Items;
   @Input() config: Config;
+  @Input() readOnly = false;
 
   @Output() clickedNode = new EventEmitter<any>();
   @Output() nodeMouseEnter = new EventEmitter<any>();
@@ -385,6 +386,9 @@ export class NodeComponent implements OnInit {
   }
 
   onNodeClick() {
+    if (this.readOnly) {
+      return;
+    }
     if (!this.config.noLogic && !!this.isLookable && !this.nodeInfo.isFaded) {
       if (
         this.nodeInfo.status.indexOf('viewable') > -1 ||

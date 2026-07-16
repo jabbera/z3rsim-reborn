@@ -11,6 +11,11 @@
   background-color:#1a2a18
 }
 
+.map--secondary {
+  margin-top:12px;
+  border-radius:var(--r-panel)
+}
+
 .menu-buttons {
   display:flex;
   flex-wrap:wrap;

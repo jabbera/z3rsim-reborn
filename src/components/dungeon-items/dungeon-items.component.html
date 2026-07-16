@@ -121,11 +121,45 @@
       Check <img class="icon" src="assets/dungeon-tracker-icons/boss92.png"><img class="icon" src="assets/dungeon-tracker-icons/medallion0.png">
     </button>
   }
+  @if (!config.isFullMap && !currentDungeon) {
+    <button class="btn" [attr.aria-pressed]="showBothWorlds" (click)="onToggleBothWorlds()">
+      {{ showBothWorlds ? 'Hide' : 'Show' }} Both Worlds
+    </button>
+  }
 
   <button class="btn btn--danger aligned-right" (click)="openModal()">
     Report Seed
   </button>
 </div>
+
+@if (showBothWorlds && !currentDungeon) {
+  <div class="map map--secondary" [ngStyle]="{'background-image': getMapBg(inactiveWorld)}">
+    @for (location of getLocations(inactiveWorld); track location) {
+      <app-node
+        nodeType="overworld"
+        [nodeInfo]="location.mapNode"
+        [items]="items"
+        [config]="config"
+        [readOnly]="true"
+        (mouseover)="changeTooltip(location.mapNode)"
+        (mouseleave)="clearTooltip()">
+      </app-node>
+    }
+    @for (dungeon of gameService.dungeonsData; track dungeon) {
+      @if ((gameService.lwDuns.indexOf(dungeon.name) > -1 && inactiveWorld === 'light-world') || (gameService.lwDuns.indexOf(dungeon.name) === -1 && inactiveWorld === 'dark-world')) {
+        <app-node
+          nodeType="dungeon"
+          [nodeInfo]="dungeon.mapNode"
+          [dungeonItems]="items.getDungeonItems(dungeon.name)"
+          [config]="config"
+          [readOnly]="true"
+          (mouseover)="changeTooltip(dungeon.mapNode)"
+          (mouseleave)="clearTooltip()">
+        </app-node>
+      }
+    }
+  </div>
+}
 
 @if (isDebug) {
   <div class="debug-tools map-debug-tools" aria-label="Debug tools">

@@ -413,7 +413,9 @@ export class GameService {
         location.item = this.checkReplacePrizes(location.item);
         location.mapNode.prize = this.checkReplacePrizes(location.mapNode.prize);
       });
-      if (mapName === 'light-world') {
+      // Update both worlds' dungeon-entrance statuses whenever we're on an
+      // overworld map so the secondary "both worlds" map stays live.
+      if (mapName === 'light-world' || mapName === 'dark-world') {
         this.dungeonsData.forEach((dungeon) => {
           if (this.lwDuns.indexOf(dungeon.name) > -1) {
             var dungeonStatus = 'unavailable';
@@ -423,7 +425,6 @@ export class GameService {
             dungeon.mapNode.status = dungeonStatus;
           }
         });
-      } else if (mapName === 'dark-world') {
         this.dungeonsData.forEach((dungeon) => {
           if (this.lwDuns.indexOf(dungeon.name) === -1) {
             var dungeonStatus = 'unavailable';
