@@ -115,6 +115,28 @@ export class IcePalaceSetup {
         'ip-tile',
       ),
     );
+    if (config.canGlitch) {
+      // Icebreaker: through the pengator switch room east of here, somaria
+      // clips past the barrier into the vanilla big key chest room
+      firstForkMap.nodes.push(
+        new DungeonNode(
+          '',
+          88,
+          53.5,
+          NodeStatus.OPEN_DOOR,
+          function (items, config) {
+            return false;
+          },
+          'ip-bk',
+          'Somaria Required for Icebreaker',
+          [-1],
+          0,
+          function (items, config) {
+            return items.somaria;
+          },
+        ),
+      );
+    }
     dungeon.dungeonMaps.push(firstForkMap);
     var compassMap = new DungeonMap('ip-compass', 'Compass Room');
     compassMap.nodes.push(
